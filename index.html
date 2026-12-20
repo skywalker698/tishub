@@ -20,9 +20,33 @@ main{padding:20px 0 60px}.toolbar{display:flex;gap:12px;align-items:center;margi
 @media(max-width:760px){.shell{padding:0 15px}.hero{padding-top:calc(17px + env(safe-area-inset-top))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.appcard{min-height:82px;padding:11px 9px;gap:9px}.appicon{width:38px;height:38px;border-radius:11px}.apptext strong{font-size:12px}.apptext small{font-size:10px}.toolbar{gap:8px}.install{padding:0 11px;font-size:12px}.section-title h3{font-size:14px}.hero-copy{margin-top:22px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.appcard{min-height:74px}.brand p{font-size:10px}.stats{gap:6px}.stat{padding:7px 9px}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.login-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#062f2a,#075b4b 65%,#0b7963);padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.login-panel{width:min(100%,410px);background:#fff;border-radius:23px;padding:30px 26px;box-shadow:0 24px 70px #001c1680;text-align:center}
+.login-logo{width:66px;height:66px;margin:0 auto 16px;border-radius:19px;background:#e7f2ec;display:grid;place-items:center}
+.login-logo img{width:54px;height:54px}.login-panel h2{font-size:21px;margin:0;color:#123c31}.login-panel .sub{font-size:12px;color:#718078;margin:5px 0 22px}
+.login-panel label{display:block;text-align:left;font-size:12px;font-weight:700;color:#3e554b;margin-bottom:7px}
+.password-wrap{position:relative}.password-wrap input{width:100%;height:49px;border:1px solid #d9e4dd;border-radius:12px;padding:0 48px 0 14px;font-size:16px;outline:none;letter-spacing:2px}.password-wrap input:focus{border-color:#0b8068;box-shadow:0 0 0 3px #0b80681a}
+.showpass{position:absolute;right:7px;top:7px;width:36px;height:35px;border:0;border-radius:9px;background:#eef4f0;color:#52645d;cursor:pointer}
+.login-submit{width:100%;height:48px;border:0;border-radius:12px;margin-top:14px;background:#075b4b;color:white;font-weight:800;cursor:pointer}
+.login-error{min-height:20px;margin:10px 0 0;color:#b42318;font-size:12px}.login-foot{margin-top:17px;color:#9aa69f;font-size:10px}
+body.locked{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="login-gate" id="loginGate">
+ <form class="login-panel" id="loginForm" autocomplete="off">
+  <div class="login-logo"><img src="icon.svg" alt="TIS-Sugar"></div>
+  <h2>Services PortHub</h2>
+  <div class="sub">TIS-Sugar · Secure Access Portal</div>
+  <label for="portalPassword">กรุณาระบุรหัสผ่านเพื่อเข้าใช้งาน</label>
+  <div class="password-wrap"><input id="portalPassword" type="password" placeholder="Enter password" autocomplete="current-password" required autofocus><button class="showpass" type="button" id="togglePassword" aria-label="แสดงหรือซ่อนรหัสผ่าน">◉</button></div>
+  <button class="login-submit" type="submit">เข้าสู่ระบบ <span aria-hidden="true">→</span></button>
+  <div class="login-error" id="loginError" role="alert" aria-live="polite"></div>
+  <div class="login-foot">บริษัท น้ำตาลไทยเอกลักษณ์ จำกัด</div>
+ </form>
+</div>
+
 <header class="hero"><div class="shell">
  <div class="top"><div class="brandmark"><img src="icon.svg" alt="TIS"></div><div class="brand"><h1>Services PortHub</h1><p>TIS-Sugar · Digital Services Portal</p></div><div class="topright"><button class="iconbtn" id="refresh" aria-label="รีเฟรช" title="รีเฟรช">↻</button></div></div>
  <div class="hero-copy"><div class="eyebrow">TIS DIGITAL ECOSYSTEM</div><h2>ศูนย์รวมระบบสารสนเทศ</h2><p>บริษัท น้ำตาลไทยเอกลักษณ์ จำกัด · เข้าถึงบริการดิจิทัลได้จากจุดเดียว</p>
@@ -32,6 +56,17 @@ main{padding:20px 0 60px}.toolbar{display:flex;gap:12px;align-items:center;margi
 <nav class="filters" id="filters" aria-label="หมวดหมู่"><button class="chip active" data-filter="all">ทั้งหมด · 29</button><button class="chip" data-filter="0">อ้อยและโลจิสติกส์ · 10</button><button class="chip" data-filter="1">โรงงานและคุณภาพ · 7</button><button class="chip" data-filter="2">บุคลากรและองค์กร · 10</button><button class="chip" data-filter="3">เครื่องมือดิจิทัล · 2</button><button class="chip" data-filter="fav">★ รายการโปรด</button></nav>
 <div id="content"></div><div class="foot">TIS-Sugar Services PortHub · Internal Digital Services Directory<br>เลือกบริการเพื่อเปิดระบบในแท็บใหม่</div>
 </main><div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+ const PASSWORD="Tis12345";
+ const gate=document.getElementById("loginGate"),form=document.getElementById("loginForm"),input=document.getElementById("portalPassword"),error=document.getElementById("loginError");
+ function unlock(){gate.style.display="none";document.body.classList.remove("locked");}
+ if(sessionStorage.getItem("tis_portal_authenticated")==="1")unlock();
+ form.addEventListener("submit",function(e){e.preventDefault();if(input.value===PASSWORD){sessionStorage.setItem("tis_portal_authenticated","1");error.textContent="";unlock();}else{error.textContent="รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง";input.value="";input.focus();}});
+ document.getElementById("togglePassword").addEventListener("click",function(){input.type=input.type==="password"?"text":"password";});
+})();
+</script>
 <script>
 const groups=[
 {th:"ระบบบริหารจัดการอ้อยและโลจิสติกส์",en:"Cane & Logistics Management",items:[

@@ -18,3 +18,9 @@
 - The portal shell can load offline after it has been visited once. The 29 external services still require their own network access.
 - PWA installation requires HTTPS (GitHub Pages provides HTTPS).
 - The list and descriptions are based on the 29 URLs supplied. Verify each service's ownership/access scope before production release.
+
+
+## Portal password gate
+- Portal entry screen asks for password `Tis12345`.
+- Successful login remains active for the current browser tab session (`sessionStorage`).
+- Important: this is a client-side convenience gate, not strong access control. The password is present in JavaScript and can be inspected or bypassed. For confidential/internal systems, protect the site with server-side authentication or an identity-aware access proxy.
