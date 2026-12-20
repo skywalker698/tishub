@@ -1,78 +1,81 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="TIS APP Services Center - ศูนย์รวมแอปพลิเคชันของ TIS">
-  <title>TIS APP Services Center</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073b32">
+<meta name="description" content="TIS-Sugar Services PortHub — ศูนย์รวมระบบสารสนเทศ บริษัท น้ำตาลไทยเอกลักษณ์ จำกัด">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIS PortHub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Services PortHub | TIS-Sugar</title>
+<style>
+:root{--navy:#082f2b;--green:#075b4b;--green2:#0b8068;--gold:#e5b84b;--bg:#f3f6f4;--ink:#18312c;--muted:#65756f;--line:#e3eae6;--white:#fff;--shadow:0 8px 24px #153d3010}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.shell{max-width:1180px;margin:auto;padding:0 22px}
+.hero{background:linear-gradient(120deg,#062f2a,#075b4b 65%,#0b7963);color:#fff;padding:24px 0 30px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-220px;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff06}.top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}.brandmark{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;box-shadow:0 5px 16px #001b1633;flex:none}.brandmark img{width:38px;height:38px}.brand h1{font-size:clamp(18px,3vw,23px);margin:0;letter-spacing:.2px}.brand p{font-size:12px;margin:2px 0 0;color:#d4e9e2}.topright{margin-left:auto;display:flex;gap:8px}.iconbtn{border:1px solid #ffffff35;background:#ffffff15;color:white;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;cursor:pointer}.hero-copy{position:relative;z-index:1;margin-top:27px}.eyebrow{font-size:11px;letter-spacing:2px;color:#f2d27d;font-weight:800}.hero-copy h2{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:6px 0}.hero-copy p{color:#d8eae4;margin:7px 0 0;font-size:14px}.stats{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.stat{border:1px solid #ffffff28;background:#ffffff12;border-radius:12px;padding:8px 13px;font-size:12px;color:#e6f2ed}.stat b{font-size:17px;color:#fff;margin-right:4px}
+main{padding:20px 0 60px}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:17px}.search{position:relative;flex:1}.search input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 45px 0 44px;outline:none;box-shadow:var(--shadow);font-size:14px}.search input:focus{border-color:#6ab6a2;box-shadow:0 0 0 3px #0b806817}.search svg{position:absolute;left:15px;top:14px;color:#73847d}.clear{position:absolute;right:9px;top:8px;width:32px;height:32px;border:0;background:#f0f4f1;border-radius:9px;color:#65756f}.install{height:46px;padding:0 15px;border:0;border-radius:13px;background:var(--gold);color:#26372d;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}.filters{display:flex;gap:8px;overflow:auto;padding:1px 0 13px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#52645d;padding:8px 13px;border-radius:99px;font-size:12px;cursor:pointer}.chip.active{background:var(--navy);border-color:var(--navy);color:white}.section{margin:18px 0 24px;scroll-margin-top:12px}.section-head{display:flex;align-items:center;gap:12px;margin-bottom:11px}.num{width:34px;height:34px;border-radius:11px;background:#e0eee8;color:var(--green);font-weight:900;display:grid;place-items:center;font-size:13px;flex:none}.section-title{min-width:0;flex:1}.section-title h3{font-size:16px;margin:0;color:#163b31}.section-title p{font-size:11px;color:var(--muted);margin:1px 0 0}.count{font-size:11px;color:var(--muted);background:#e9efeb;padding:5px 9px;border-radius:99px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.appcard{position:relative;display:flex;align-items:center;gap:12px;min-height:86px;padding:13px 13px;background:#fff;border:1px solid var(--line);border-radius:15px;text-decoration:none;color:inherit;box-shadow:0 3px 12px #163c2d08;transition:transform .16s,border-color .16s,box-shadow .16s}.appcard:hover{transform:translateY(-2px);border-color:#9cc8b9;box-shadow:var(--shadow)}.appicon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:var(--tint,#e6f1ec);color:var(--accent,var(--green));font-weight:900;font-size:14px;flex:none}.apptext{min-width:0;flex:1}.apptext strong{display:block;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apptext small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}.launch{font-size:17px;color:#9aa9a2;flex:none}.fav{position:absolute;right:9px;top:7px;width:25px;height:25px;border:0;background:transparent;color:#aab7b0;font-size:17px;cursor:pointer;z-index:1}.fav.on{color:#d49b18}.appcard .apptext{padding-right:12px}.empty{padding:35px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cddbd3;border-radius:16px}.foot{text-align:center;color:#87958e;font-size:11px;padding:10px 0 24px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,130px);background:#173b31;color:#fff;padding:11px 17px;border-radius:12px;font-size:13px;box-shadow:0 8px 24px #0003;transition:.25s;z-index:9}.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.shell{padding:0 15px}.hero{padding-top:calc(17px + env(safe-area-inset-top))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.appcard{min-height:82px;padding:11px 9px;gap:9px}.appicon{width:38px;height:38px;border-radius:11px}.apptext strong{font-size:12px}.apptext small{font-size:10px}.toolbar{gap:8px}.install{padding:0 11px;font-size:12px}.section-title h3{font-size:14px}.hero-copy{margin-top:22px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.appcard{min-height:74px}.brand p{font-size:10px}.stats{gap:6px}.stat{padding:7px 9px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="TIS APP Services Center">
-        <span class="brand-mark">TIS</span>
-        <span class="brand-copy"><strong>APP Services Center</strong><small>Digital Workplace</small></span>
-      </a>
-      <div class="top-actions">
-        <button id="installBtn" class="button button-primary install-button" hidden>
-          <span class="button-icon">↓</span><span>ติดตั้ง APP</span>
-        </button>
-        <button id="themeBtn" class="icon-button" type="button" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">◐</button>
-      </div>
-    </header>
-
-    <main>
-      <section class="welcome">
-        <div>
-          <p class="eyebrow">TIS DIGITAL WORKPLACE</p>
-          <h1>ศูนย์รวมแอปพลิเคชัน</h1>
-          <p class="welcome-text">เข้าถึงระบบงานทั้งหมดได้จากจุดเดียว</p>
-        </div>
-        <div class="system-count"><strong id="totalCount">30</strong><span>APPLICATIONS</span></div>
-      </section>
-
-      <section class="toolbar" aria-label="ค้นหาและตัวกรอง">
-        <label class="search-box">
-          <span class="search-symbol">⌕</span>
-          <input id="searchInput" type="search" placeholder="ค้นหาชื่อระบบหรือการใช้งาน..." autocomplete="off">
-          <kbd>/</kbd>
-        </label>
-        <div class="quick-filters" role="group" aria-label="ตัวกรอง">
-          <button class="filter-chip active" data-filter="all">ทั้งหมด <span id="allCount">30</span></button>
-          <button class="filter-chip" data-filter="favorites">รายการโปรด <span id="favoriteCount">0</span></button>
-          <button class="filter-chip" data-filter="recent">เปิดล่าสุด</button>
-        </div>
-      </section>
-
-      <div id="categoryNav" class="category-nav" aria-label="หมวดหมู่">
-        <button class="category-link active" data-category="all">ทั้งหมด</button>
-        <button class="category-link" data-category="cane">อ้อยและโลจิสติกส์</button>
-        <button class="category-link" data-category="factory">โรงงานและคุณภาพ</button>
-        <button class="category-link" data-category="corporate">บุคลากรและองค์กร</button>
-        <button class="category-link" data-category="digital">ดิจิทัลและ IT</button>
-      </div>
-
-      <section id="appSections" class="app-sections" aria-live="polite"></section>
-      <section id="emptyState" class="empty-state" hidden>
-        <div class="empty-icon">⌕</div><h2>ไม่พบ Application</h2>
-        <p>ลองค้นหาด้วยคำอื่น หรือเปลี่ยนตัวกรอง</p>
-        <button id="clearSearch" class="button button-outline">ล้างการค้นหา</button>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>© <span id="year"></span> TIS APP Services Center</span>
-      <span>30 Applications · Centralized Access</span>
-    </footer>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./js/apps.js"></script>
-  <script src="./js/app.js"></script>
-</body>
-</html>
+<header class="hero"><div class="shell">
+ <div class="top"><div class="brandmark"><img src="icon.svg" alt="TIS"></div><div class="brand"><h1>Services PortHub</h1><p>TIS-Sugar · Digital Services Portal</p></div><div class="topright"><button class="iconbtn" id="refresh" aria-label="รีเฟรช" title="รีเฟรช">↻</button></div></div>
+ <div class="hero-copy"><div class="eyebrow">TIS DIGITAL ECOSYSTEM</div><h2>ศูนย์รวมระบบสารสนเทศ</h2><p>บริษัท น้ำตาลไทยเอกลักษณ์ จำกัด · เข้าถึงบริการดิจิทัลได้จากจุดเดียว</p>
+ <div class="stats"><div class="stat"><b>29</b> ระบบบริการ</div><div class="stat"><b>04</b> หมวดหมู่</div><div class="stat">● <span id="net">กำลังตรวจสอบเครือข่าย</span></div></div></div>
+</div></header>
+<main class="shell"><div class="toolbar"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ค้นหาระบบ หรือชื่อบริการ..." autocomplete="off"><button class="clear" id="clear" aria-label="ล้างคำค้น">×</button></div><button class="install" id="install" hidden>＋ ติดตั้ง</button></div>
+<nav class="filters" id="filters" aria-label="หมวดหมู่"><button class="chip active" data-filter="all">ทั้งหมด · 29</button><button class="chip" data-filter="0">อ้อยและโลจิสติกส์ · 10</button><button class="chip" data-filter="1">โรงงานและคุณภาพ · 7</button><button class="chip" data-filter="2">บุคลากรและองค์กร · 10</button><button class="chip" data-filter="3">เครื่องมือดิจิทัล · 2</button><button class="chip" data-filter="fav">★ รายการโปรด</button></nav>
+<div id="content"></div><div class="foot">TIS-Sugar Services PortHub · Internal Digital Services Directory<br>เลือกบริการเพื่อเปิดระบบในแท็บใหม่</div>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const groups=[
+{th:"ระบบบริหารจัดการอ้อยและโลจิสติกส์",en:"Cane & Logistics Management",items:[
+["checklist","ตรวจสอบคุณภาพอ้อย","https://skywalker698.github.io/checklist/"],
+["Dashtis","Dashboard วิเคราะห์ข้อมูลอ้อย","https://skywalker698.github.io/Dashtis/"],
+["FiberTIS","ติดตามรถบรรทุกอ้อย","https://skywalker698.github.io/FiberTIS/"],
+["hubdoc","เอกสารและบิลชาวไร่อ้อย","https://skywalker698.github.io/hubdoc/"],
+["Landid","จัดการ ID แปลงไร่","https://skywalker698.github.io/Landid/"],
+["PicRai","รายงานอ้อยเข้าหีบประจำวัน","https://skywalker698.github.io/PicRai/"],
+["subsin","ระบบหลักทรัพย์ชาวไร่","https://skywalker698.github.io/subsin/"],
+["sugar-truck","ค้นหารถบรรทุกอ้อย","https://skywalker698.github.io/sugar-truck/"],
+["sugardaily","ติดตามการรับอ้อยประจำวัน","https://skywalker698.github.io/sugardaily/"],
+["sugartis","จัดการข้อมูลวันที่และเวลาตัดอ้อย","https://skywalker698.github.io/sugartis/"]]},
+{th:"ระบบปฏิบัติการโรงงานและควบคุมคุณภาพ",en:"Factory Operations & Quality",items:[
+["Carcheck","ตรวจสอบรถเข้า-ออกโรงงาน","https://skywalker698.github.io/Carcheck/"],
+["Cartis","ระบบงานปฏิบัติการ TIS","https://skywalker698.github.io/Cartis/"],
+["fir-tis","แจ้งตรวจพบจุดเสียหาย","https://skywalker698.github.io/fir-tis/"],
+["recheck","ตรวจสอบและวิเคราะห์ผล QA","https://skywalker698.github.io/recheck/"],
+["tistalk","ระบบ Remote Scale","https://skywalker698.github.io/tistalk/"],
+["tractor","ระบบแจ้งซ่อม","https://skywalker698.github.io/tractor/"],
+["trucktis","รายงานผลวิเคราะห์น้ำตาลทรายดิบ","https://skywalker698.github.io/trucktis/"]]},
+{th:"ระบบบุคลากรและบริหารงานองค์กร",en:"HR & Corporate Administration",items:[
+["checkin","ระบบลงเวลาปฏิบัติงาน","https://skywalker698.github.io/checkin/"],
+["DachTissugar","ติดตามหนี้ตายและหนี้ระงับ","https://skywalker698.github.io/DachTissugar/"],
+["E-doc","ระบบเอกสารอิเล็กทรอนิกส์","https://skywalker698.github.io/E-doc/"],
+["emailslip","จัดการข้อมูล Email Slip","https://skywalker698.github.io/emailslip/"],
+["emailslipTis","ระบบจัดการ Email Slip TIS","https://skywalker698.github.io/emailslipTis/"],
+["internalbook","ระบบหนังสือภายใน","https://skywalker698.github.io/internalbook/"],
+["signhubtis","ระบบอนุมัติเอกสารออนไลน์","https://skywalker698.github.io/signhubtis/"],
+["tishome","ศูนย์รวมระบบเอกสาร TIS","https://skywalker698.github.io/tishome/"],
+["tismeet","ระบบจองห้องประชุม","https://skywalker698.github.io/tismeet/"],
+["Tispayroll","ระบบสลิปเงินเดือนออนไลน์","https://skywalker698.github.io/Tispayroll/"]]},
+{th:"ระบบสนับสนุนและเครื่องมือดิจิทัล",en:"Digital Tools & IT Support",items:[
+["Aiexcel","AI ช่วยงานสูตรและคำนวณ Excel","https://skywalker698.github.io/Aiexcel/"],
+["helptis","ระบบสนับสนุนและแจ้งปัญหา IT","https://skywalker698.github.io/helptis/"]]}];
+const palettes=[["#e7f2ec","#08745c"],["#eaf0fb","#4268a5"],["#f8f0df","#98701e"],["#f0eafb","#7653a6"]];
+let filter="all",deferredPrompt=null;const favs=new Set(JSON.parse(localStorage.getItem("tis-porthub-favs")||"[]"));
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){const q=$("q").value.trim().toLowerCase(),root=$("content");root.innerHTML="";let total=0;
+groups.forEach((g,i)=>{if(filter!=="all"&&filter!=="fav"&&filter!==String(i))return;let items=g.items.filter(a=>(filter!=="fav"||favs.has(a[0]))&&(!q||(a[0]+" "+a[1]+" "+g.th+" "+g.en).toLowerCase().includes(q)));if(!items.length)return;total+=items.length;const sec=document.createElement("section");sec.className="section";sec.innerHTML=`<div class="section-head"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="section-title"><h3>${g.th}</h3><p>${g.en}</p></div><span class="count">${items.length} ระบบ</span></div><div class="grid"></div>`;const grid=sec.querySelector(".grid");items.forEach((a,j)=>{const [name,desc,url]=a,p=palettes[i];const card=document.createElement("a");card.className="appcard";card.href=url;card.target="_blank";card.rel="noopener noreferrer";card.setAttribute("aria-label",`เปิด ${name}: ${desc}`);card.innerHTML=`<div class="appicon" style="--tint:${p[0]};--accent:${p[1]}">${esc(name.slice(0,2).toUpperCase())}</div><div class="apptext"><strong>${esc(name)}</strong><small>${esc(desc)}</small></div><span class="launch">↗</span><button class="fav ${favs.has(name)?"on":""}" aria-label="${favs.has(name)?"นำออกจาก":"เพิ่มใน"}รายการโปรด" title="รายการโปรด">${favs.has(name)?"★":"☆"}</button>`;card.querySelector(".fav").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();favs.has(name)?favs.delete(name):favs.add(name);localStorage.setItem("tis-porthub-favs",JSON.stringify([...favs]));render()});grid.append(card)});root.append(sec)});
+if(!total)root.innerHTML='<div class="empty">ไม่พบระบบที่ตรงกับคำค้นหา<br><small>ลองค้นด้วยชื่อระบบหรือคำอธิบายบริการ</small></div>'}
+$("q").addEventListener("input",render);$("clear").onclick=()=>{$("q").value="";render();$("q").focus()};$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});$("refresh").onclick=()=>{render();toast("อัปเดตรายการบริการแล้ว")};function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function net(){ $("net").textContent=navigator.onLine?"ออนไลน์":"ออฟไลน์";$("net").style.color=navigator.onLine?"#b7f2d4":"#ffd1c9"}addEventListener("online",net);addEventListener("offline",net);net();render();
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("install").hidden=false});$("install").onclick=async()=>{if(!deferredPrompt){toast("iPhone: แตะ แชร์ แล้วเลือก Add to Home Screen");return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("install").hidden=true};
+if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script></body></html>
