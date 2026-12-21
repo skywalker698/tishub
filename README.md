@@ -22,5 +22,5 @@
 
 ## Portal password gate
 - Portal entry screen asks for password `Tis12345`.
-- Successful login remains active for the current browser tab session (`sessionStorage`).
+- Login lasts for the tab session; ticking "remember" keeps it for 30 days. Logout clears both.
 - Important: this is a client-side convenience gate, not strong access control. The password is present in JavaScript and can be inspected or bypassed. For confidential/internal systems, protect the site with server-side authentication or an identity-aware access proxy.
